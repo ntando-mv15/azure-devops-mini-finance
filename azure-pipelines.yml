@@ -1,0 +1,36 @@
+trigger:
+- main
+
+variables:
+  vmIP: '20.104.99.42'
+  deployPath: '/var/www/html'
+
+pool: SelfHostedPool  
+
+steps:
+  - checkout: self
+
+  - task: SSH@0
+    displayName: 'Fix permissions on /var/www/html'
+    inputs:
+      sshEndpoint: 'ubuntu-nginx-ssh'
+      runOptions: 'inline'
+      inline: |
+        sudo chown -R azureadmin:www-data /var/www/html
+        sudo chmod -R 755 /var/www/html
+
+  - task: CopyFilesOverSSH@0
+    displayName: 'Copy static files to VM'
+    inputs:
+      sshEndpoint: 'ubuntu-nginx-ssh'
+      sourceFolder: '$(Build.SourcesDirectory)'
+      contents: '**'
+      targetFolder: '$(deployPath)'
+      cleanTargetFolder: true
+
+  - task: SSH@0
+    displayName: 'Verify deployment'
+    inputs:
+      sshEndpoint: 'ubuntu-nginx-ssh'
+      runOptions: 'inline'
+      inline: 'ls /var/www/html'
