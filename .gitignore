@@ -1,0 +1,46 @@
+# ========================
+# Terraform (if used locally)
+# ========================
+
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+.terraform/
+.terraform.lock.hcl
+
+crash.log
+
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# ========================
+# SSH Keys
+# ========================
+
+*.pem
+id_rsa
+id_ed25519
+id_ecdsa
+*.key
+!*.pub
+
+# ========================
+# Editor and OS
+# ========================
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ========================
+# Node (if app has dependencies)
+# ========================
+
+node_modules/
+npm-debug.log
